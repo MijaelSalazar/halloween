@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halloween CODI</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1a1a, #2d0036); /* Negro y morado oscuro */
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    .encabezado {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 20px;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 120px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .banner-texto {
+      margin-left: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #ff7518; /* Naranja Halloween */
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #2b2b2b;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      color: #ff7518; /* Naranja */
+      text-shadow: 2px 2px #000;
+    }
+
+    .mensaje {
+      font-size: 1.2em;
+      margin: 20px 0;
+      color: #d4d4d4;
+      line-height: 1.6em;
+    }
+
+    .galeria {
+      margin-top: 30px;
+    }
+
+    .imagenes {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .imagenes img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(255, 117, 24, 0.6);
+      border: 3px solid #ff7518;
+    }
+
+    /* Juego */
+    .juego {
+      margin-top: 40px;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      border: 3px solid #00ff84; /* Verde fosforescente */
+      border-radius: 15px;
+      background-color: #111;
+      overflow: hidden;
+      box-shadow: 0 0 15px #00ff84;
+    }
+
+    #ghost {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #score {
+      font-size: 1.5em;
+      color: #00ff84;
+      font-weight: bold;
+    }
+
+    /* Invitación */
+    .invitacion {
+      margin-top: 40px;
+      font-size: 1.3em;
+      color: #ff7518;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="encabezado">
+    <!-- Logo CODI -->
+    <img src="logo.png" alt="Logo CODI" class="logo" />
+    <div class="banner-texto"> Noche de Halloween con CODI </div>
+  </div>
+
+  <div class="container">
+    <h1>🎃¡Feliz Halloween!🎃</h1>
+    <p class="mensaje">
+      Halloween es una noche mágica donde las calabazas iluminan la oscuridad, 
+      los fantasmas aparecen y la diversión se mezcla con un toque de misterio.  
+      Te invitamos a celebrar con nosotros esta fiesta llena de disfraces, dulces y alegría.
+    </p>
+
+    <div class="galeria">
+      <h2>Escenas de Terror</h2>
+      <div class="imagenes">
+        <img src="imagen 1.jpg" alt="Decoración Halloween">
+        <img src="imagen 2.jpg" alt="Calabaza">
+        <img src="imagen 3.jpg" alt="Fantasmas">
+        <img src="imagen 4.jpg" alt="Noche oscura">
+      </div>
+    </div>
+
+    <div class="juego">
+      <h2>Juego: Atrapa al Fantasma 👻 </h2>
+      <p>Haz clic en el fantasma antes de que desaparezca y gana puntos.</p>
+      <div id="gameArea">
+        <img id="ghost" src="fantasmin.png" alt="Fantasma" />
+      </div>
+      <div id="score">Puntos: 0</div>
+    </div>
+
+    <div class="invitacion">
+      Te invitamos a unirte a la celebración de Halloween con CODI.  
+      ¡No te pierdas la diversión, los juegos y las sorpresas de esta noche especial! 🕷️
+    </div>
+  </div>
+
+  <script>
+    const ghost = document.getElementById("ghost");
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    let score = 0;
+
+    function moveGhost() {
+      const x = Math.random() * (gameArea.clientWidth - ghost.clientWidth);
+      const y = Math.random() * (gameArea.clientHeight - ghost.clientHeight);
+      ghost.style.left = x + "px";
+      ghost.style.top = y + "px";
+    }
+
+    ghost.addEventListener("click", () => {
+      score++;
+      scoreDisplay.textContent = "Puntos: " + score;
+      moveGhost();
+    });
+
+    setInterval(moveGhost, 1200); // El fantasma se mueve cada 1.2 segundos
+    moveGhost();
+  </script>
+</body>
+</html>
